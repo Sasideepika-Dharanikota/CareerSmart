@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}New Job | CareerSmart{% endblock %}
+{% block body_class %}theme-dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar">HR</div>
+      <div>
+        <div class="sidebar-title">Recruiter</div>
+        <div class="sidebar-subtitle">Talent Command</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('recruiter_dashboard') }}">Dashboard</a>
+      <a class="active" href="{{ url_for('recruiter_new_job') }}">Post Job</a>
+    </nav>
+  </aside>
+
+  <section class="dash-content">
+    <div class="dash-header">
+      <div>
+        <h2>Create a Job Posting</h2>
+        <p>Define the role. The AI engine handles the screening.</p>
+      </div>
+    </div>
+
+    <form method="post" class="form-card">
+      <div class="form-grid">
+        <div>
+          <label>Job Title</label>
+          <input type="text" name="title" placeholder="AI/ML Engineer" required />
+        </div>
+        <div>
+          <label>Experience Level</label>
+          <input type="text" name="experience" placeholder="2-4 years" required />
+        </div>
+      </div>
+      <label>Job Description</label>
+      <textarea name="description" rows="5" placeholder="Describe responsibilities and expectations" required></textarea>
+      <div class="form-grid">
+        <div>
+          <label>Required Skills (comma separated)</label>
+          <input type="text" name="skills" placeholder="Python, NLP, SQL, TensorFlow" required />
+        </div>
+        <div>
+          <label>Education Requirements</label>
+          <input type="text" name="education" placeholder="B.Tech / M.Tech in CSE or related" required />
+        </div>
+      </div>
+      <label>Certifications (optional)</label>
+      <input type="text" name="certifications" placeholder="AWS ML Specialty, TensorFlow Developer" />
+
+      <button class="btn primary" type="submit">Publish Job</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

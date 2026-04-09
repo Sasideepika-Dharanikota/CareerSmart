@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block title %}CareerSmart | Intelligent Hiring{% endblock %}
+{% block body_class %}theme-hero{% endblock %}
+{% block content %}
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">AI-Driven Hiring Suite</div>
+    <h1>Hire Smarter. <span>Rank Faster.</span> Empower Students.</h1>
+    <p>
+      CareerSmart delivers intelligent resume screening, semantic matching, and
+      transparent feedback. Recruiters gain ranked shortlists instantly; students
+      get actionable skill-gap insights.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('signup') }}">Get Started</a>
+      <a class="btn ghost" href="#features">Explore Features</a>
+    </div>
+
+    <!-- NEW STATS & SNAPSHOT WRAPPER -->
+    <div class="stats-snapshot-wrapper">
+
+      <!-- LEFT SIDE (stats cards) -->
+      <div class="stats-wrapper">
+        <div class="stat-card">92% Match Accuracy</div>
+        <div class="stat-card">Top 10 Auto-Shortlist</div>
+        <div class="stat-card nlp-card">NLP Skill Gap Analysis</div>
+      </div>
+
+      <!-- RIGHT SIDE (snapshot) -->
+      <div class="snapshot-wrapper">
+        <div class="hero-panel">
+          <div class="glass-card">
+            <div class="glass-header">Live Match Snapshot</div>
+            <div class="glass-body">
+              <div class="match-meter">
+                <div class="meter-fill" style="--fill: 82"></div>
+                <div class="meter-label">82% Match</div>
+              </div>
+              <div class="tag-row">
+                <span>Python</span><span>NLP</span><span>TensorFlow</span><span>SQL</span>
+              </div>
+              <div class="glass-footer">
+                <div>
+                  <div class="small">Missing Skills</div>
+                  <div class="bold">MLOps, Spark</div>
+                </div>
+                <button class="btn tiny">View Resume</button>
+              </div>
+            </div>
+          </div>
+          <div class="signal-card">
+            <div>
+              <div class="signal-title">Recruiter Console</div>
+              <div class="signal-text">Ranked candidates are ready in minutes.</div>
+            </div>
+            <div class="signal-dot"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- END STATS & SNAPSHOT WRAPPER -->
+  </div>
+</section>
+<section class="feature-grid reveal" id="features">
+  <div class="feature-item">
+    <div class="feature-header">
+      <span class="feature-icon">◎</span>
+      <h3>Semantic Ranking</h3>
+    </div>
+    <p>
+      TF-IDF embeddings and cosine similarity score every resume against the job profile.
+    </p>
+  </div>
+
+  <div class="feature-item">
+    <div class="feature-header">
+      <span class="feature-icon">⧉</span>
+      <h3>Automated Feedback</h3>
+    </div>
+    <p>
+      Personalized gap analysis highlights missing skills and recommends targeted growth paths.
+    </p>
+  </div>
+
+  <div class="feature-item">
+    <div class="feature-header">
+      <span class="feature-icon">▦</span>
+      <h3>Role-Based Dashboards</h3>
+    </div>
+    <p>
+      Separate recruiter and student experiences with secure, purpose-built dashboards.
+    </p>
+  </div>
+
+  <div class="feature-item">
+    <div class="feature-header">
+      <span class="feature-icon">✈</span>
+      <h3>Smart Emails</h3>
+    </div>
+    <p>
+      Automated, context-aware emails keep candidates informed throughout the hiring journey.
+    </p>
+  </div>
+
+</section>
+<!-- ABOUT SECTION -->
+<section class="about reveal" id="about">
+  <div class="section-head">
+    <h2>About CareerSmart</h2>
+    <p>
+      CareerSmart is an AI-powered hiring intelligence platform designed to
+      bridge the gap between student potential and recruiter expectations.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>🎯 Our Mission</h3>
+      <p>
+        To make hiring transparent, data-driven, and fair by using intelligent
+        resume analysis and personalized feedback.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🧠 Our Technology</h3>
+      <p>
+        We leverage NLP, TF-IDF embeddings, cosine similarity, and semantic
+        ranking to match candidates with roles more accurately.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🌱 Who It’s For</h3>
+      <p>
+        Recruiters seeking efficient shortlisting and students aiming to
+        understand skill gaps and improve employability.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES / PLATFORM CAPABILITIES -->
+<section class="facilities reveal" id="facilities">
+  <div class="section-head">
+    <h2>Platform Capabilities</h2>
+    <p>
+      Everything you need for intelligent hiring—built into one seamless
+      platform.
+    </p>
+  </div>
+
+  <div class="facility-grid">
+    <div class="facility-card">
+      <h4>📊 Resume Intelligence</h4>
+      <p>AI-powered resume parsing and semantic matching.</p>
+    </div>
+
+    <div class="facility-card">
+      <h4>⚡ Instant Ranking</h4>
+      <p>Auto-ranked candidates with match percentages.</p>
+    </div>
+
+    <div class="facility-card">
+      <h4>📩 Smart Communication</h4>
+      <p>Automated emails for shortlisting and feedback.</p>
+    </div>
+
+    <div class="facility-card">
+      <h4>🔐 Secure Dashboards</h4>
+      <p>Role-based access for recruiters and students.</p>
+    </div>
+
+    <div class="facility-card">
+      <h4>📈 Skill Gap Insights</h4>
+      <p>Clear recommendations for missing skills.</p>
+    </div>
+
+    <div class="facility-card">
+      <h4>☁ Scalable Architecture</h4>
+      <p>Built to grow with institutions and enterprises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact reveal" id="contact">
+  <div class="section-head">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to collaborate? We’d love to hear from you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>📍 Get in Touch</h3>
+      <p><strong>Email:</strong> careersmart.ai@gmail.com</p>
+      <p><strong>Phone:</strong> +91 9XXXXXXXXX</p>
+      <p><strong>Location:</strong> India</p>
+    </div>
+
+    <form class="form-card" action="/contact-submit" method="POST">
+      <label>Name</label>
+      <input type="text" name="name" placeholder="Your name" required />
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Your email" required />
+
+      <label>Message</label>
+      <textarea name="message" rows="4" placeholder="Your message" required></textarea>
+
+      <button type="submit" class="btn primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>CareerSmart</h4>
+      <p class="subtle">
+        Intelligent Hiring. Smarter Futures.
+      </p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About</a><br />
+      <a href="#features">Features</a><br />
+      <a href="#facilities">Facilities</a><br />
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div>
+      <h4>Built With</h4>
+      <p class="subtle">AI • NLP • Flask • MongoDB</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 CareerSmart. All rights reserved.
+  </div>
+</footer>
+{% endblock %}

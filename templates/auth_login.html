@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login | CareerSmart{% endblock %}
+{% block body_class %}theme-auth{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+    <p>Access your AI-powered hiring workspace.</p>
+    <form method="post" class="auth-form">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required />
+      <div style="text-align: right; margin-bottom: 20px; font-size: 13px;">
+        <a href="{{ url_for('forgot_password') }}" class="subtle">Forgot password?</a>
+      </div>
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+    <div class="auth-foot">New here? <a href="{{ url_for('signup') }}">Create an account</a></div>
+  </div>
+  <div class="auth-highlight">
+    <h3>Recruit with confidence</h3>
+    <p>Rank candidates instantly using NLP, track every application, and send feedback automatically.</p>
+    <div class="pulse-bar">
+      <div class="pulse"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

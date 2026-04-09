@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Job Detail | CareerSmart{% endblock %}
+{% block body_class %}theme-dashboard student-theme{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar student">ST</div>
+      <div>
+        <div class="sidebar-title">Student</div>
+        <div class="sidebar-subtitle">Career Pulse</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+      <a class="active" href="{{ url_for('student_jobs') }}">Browse Jobs</a>
+    </nav>
+  </aside>
+
+  <section class="dash-content">
+    <div class="dash-header">
+      <div>
+        <h2>{{ job['title'] }}</h2>
+        <p>{{ job['description'] }}</p>
+      </div>
+      <div class="tag-row">
+        {% for skill in job['skills'].split(',') %}
+          <span>{{ skill.strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Apply for this role</h3>
+        <span class="subtle">Upload your resume (PDF, DOCX, JPG, PNG)</span>
+      </div>
+      {% if existing %}
+        <div class="empty">You already applied to this job.</div>
+      {% else %}
+        <form method="post" enctype="multipart/form-data" class="form-card">
+          <label>Resume (PDF, DOCX, JPG, PNG, DOC)</label>
+          <input type="file" name="resume" accept=".pdf,.docx,.doc,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" required />
+          <button class="btn primary" type="submit">Submit Application</button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

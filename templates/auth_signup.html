@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | CareerSmart{% endblock %}
+{% block body_class %}theme-auth{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card">
+    <h2>Create your account</h2>
+    <p>Choose your role and launch your CareerSmart workspace.</p>
+    <form method="post" class="auth-form">
+      <label>Name</label>
+      <input type="text" name="name" placeholder="Alex Johnson" required />
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create a password" required />
+      <div class="role-toggle">
+        <label class="role-option">
+          <input type="radio" name="role" value="recruiter" required onchange="toggleRecruiterFields(true)" />
+          <span>Recruiter</span>
+        </label>
+        <label class="role-option">
+          <input type="radio" name="role" value="student" required onchange="toggleRecruiterFields(false)" />
+          <span>Student</span>
+        </label>
+      </div>
+
+      <div id="recruiter-fields"
+        style="display: none; border-left: 2px solid var(--accent); padding-left: 15px; margin: 15px 0;">
+        <label>Company Name</label>
+        <input type="text" name="company_name" placeholder="TechCorp Inc." id="company_input" />
+        <label>Your Designation</label>
+        <input type="text" name="designation" placeholder="Hiring Manager / Talent Lead" id="designation_input" />
+      </div>
+
+      <button class="btn primary" type="submit">Create Account</button>
+    </form>
+    <script>
+      function toggleRecruiterFields(show) {
+        const fields = document.getElementById('recruiter-fields');
+        const company = document.getElementById('company_input');
+        const designation = document.getElementById('designation_input');
+        fields.style.display = show ? 'block' : 'none';
+        company.required = show;
+        designation.required = show;
+      }
+    </script>
+    <div class="auth-foot">Already have an account? <a href="{{ url_for('login') }}">Login</a></div>
+  </div>
+  <div class="auth-highlight">
+    <h3>Transparent hiring</h3>
+    <p>Students receive match scores and skill-gap feedback for every application.</p>
+    <div class="stacked-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+{% endblock %}

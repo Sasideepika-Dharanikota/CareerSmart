@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CareerSmart{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
+</head>
+
+<body class="{% block body_class %}theme-default{% endblock %}">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">✦</div>
+      <div>
+        <div class="brand-title">CareerSmart</div>
+        <div class="brand-subtitle">AI Resume Intelligence</div>
+      </div>
+    </div>
+    <nav class="topnav">
+      <button id="theme-toggle" class="btn ghost tiny" style="margin-right: 12px; font-size: 14px; padding: 6px 10px;"
+        title="Toggle Theme">🌓</button>
+      {% if session.get('user_id') %}
+      <span class="welcome">Hi, {{ session.get('name') }}</span>
+      <a class="btn ghost" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+      <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+      <a class="btn primary" href="{{ url_for('signup') }}">Sign Up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <!-- FLOATING SECTION NAV -->
+  <div class="section-nav">
+    <a href="#hero" title="Home"></a>
+    <a href="#features" title="Features"></a>
+    <a href="#about" title="About"></a>
+    <a href="#facilities" title="Facilities"></a>
+    <a href="#contact" title="Contact"></a>
+  </div>
+
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-wrap" id="flash-wrap">
+      {% for category, message in messages %}
+      <div class="flash {{ category }}">
+        {% if category == 'success' %}✨{% else %}⚠️{% endif %}
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    <script>
+      setTimeout(() => {
+        const wrap = document.getElementById('flash-wrap');
+        if (wrap) wrap.style.display = 'none';
+      }, 5000);
+    </script>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    const revealOnScroll = () => {
+      reveals.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const trigger = window.innerHeight * 0.85;
+
+        if (top < trigger) {
+          section.classList.add("active");
+        }
+      });
+    };
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Job Details | CareerSmart{% endblock %}
+{% block body_class %}theme-dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar">HR</div>
+      <div>
+        <div class="sidebar-title">Recruiter</div>
+        <div class="sidebar-subtitle">Talent Command</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('recruiter_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('recruiter_new_job') }}">Post Job</a>
+    </nav>
+  </aside>
+
+  <section class="dash-content">
+    <div class="dash-header">
+      <div>
+        <h2>{{ job['title'] }}</h2>
+        <p>{{ job['description'] }}</p>
+      </div>
+      <div class="actions-row">
+        <a class="btn ghost" href="{{ url_for('recruiter_analyze', job_id=job['id']) }}">Analyze & Rank</a>
+        <form method="post" action="{{ url_for('recruiter_shortlist', job_id=job['id']) }}" class="inline-form">
+          <input type="number" name="top_n" min="1" value="10" />
+          <button class="btn primary" type="submit">Send Shortlist</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card split-card">
+      <div>
+        <div class="card-header">
+          <h3>Ranking List</h3>
+          <span class="subtle">Top candidates by match score</span>
+        </div>
+        {% if applicants %}
+        <div class="rank-list">
+          {% for a in applicants %}
+          <div class="rank-item">
+            <div class="rank-left">
+              <span class="chip">#{{ loop.index }}</span>
+              <div>
+                <div class="bold">{{ a['name'] }}</div>
+                <div class="small">{{ a['email'] }}</div>
+              </div>
+            </div>
+            <div class="rank-score">{{ a['match_score'] or 0 }}%</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">No ranking yet. Analyze to generate scores.</div>
+        {% endif %}
+      </div>
+      <div>
+        <div class="card-header">
+          <h3>Email Templates</h3>
+          <span class="subtle">Shortlisted & feedback messages</span>
+        </div>
+        <div class="mail-box">
+          <div class="mail-title">Shortlisted Email</div>
+          <pre class="mail-content">{{ shortlist_template }}</pre>
+        </div>
+        <div class="mail-box">
+          <div class="mail-title">Not Shortlisted Email</div>
+          <pre class="mail-content">{{ reject_template }}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Applicants ({{ applicants|length }})</h3>
+        <span class="subtle">Ranked by match score</span>
+      </div>
+      {% if applicants %}
+      <div class="table">
+        <div class="table-row head">
+          <div>Name</div>
+          <div>Email</div>
+          <div>Match</div>
+          <div>Status</div>
+          <div>Resume</div>
+        </div>
+        {% for a in applicants %}
+        <div class="table-row">
+          <div class="name">
+            <span class="chip">#{{ loop.index }}</span> {{ a['name'] }}
+          </div>
+          <div>{{ a['email'] }}</div>
+          <div>
+            <div class="progress" style="--value: {{ a['match_score'] or 0 }}">
+              <span>{{ a['match_score'] or 0 }}%</span>
+            </div>
+          </div>
+          <div>
+            <span class="status {{ (a['status'] or 'Applied')|lower|replace(' ', '-') }}">{{ a['status'] or 'Applied'
+              }}</span>
+          </div>
+          <div>
+            <a class="btn tiny" href="{{ url_for('resume_download', filename=a['resume_filename']) }}">View</a>
+          </div>
+        </div>
+        <div class="table-row feedback">
+          <div class="feedback-cell">
+            <div class="feedback-content">
+              <div class="feedback-header">
+                <span class="feedback-label">AI Match Intelligence & Candidate Feedback</span>
+              </div>
+              <div class="feedback-body">
+                {{ (a['feedback'] or 'Run analysis to generate AI feedback.')|safe }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">No applications yet.</div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

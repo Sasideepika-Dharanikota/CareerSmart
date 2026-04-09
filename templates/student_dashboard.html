@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard | CareerSmart{% endblock %}
+{% block body_class %}theme-dashboard student-theme{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar student">ST</div>
+      <div>
+        <div class="sidebar-title">Student</div>
+        <div class="sidebar-subtitle">Career Pulse</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="active" href="{{ url_for('student_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('student_jobs') }}">Browse Jobs</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="tiny">Your Growth</div>
+      <div class="bold">Skill Insights</div>
+    </div>
+  </aside>
+
+  <section class="dash-content">
+    <div class="dash-header">
+      <div>
+        <h2>Student Dashboard</h2>
+        <p>Track your applications and review AI feedback.</p>
+      </div>
+      <a class="btn primary" href="{{ url_for('student_jobs') }}">Explore Jobs</a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Your Applications</h3>
+        <span class="subtle">Transparent status + feedback</span>
+      </div>
+
+      {% if applications %}
+      <div class="table">
+        <div class="table-row head student-row">
+          <div>Role</div>
+          <div>Status</div>
+          <div>Match Score</div>
+        </div>
+        {% for app in applications %}
+        <div class="table-row student-row">
+          <div class="name bold">{{ app['title'] }}</div>
+          <div>
+            <span class="status {{ app['status']|lower|replace(' ', '-') }}">{{ app['status'] }}</span>
+          </div>
+          <div>
+            <div class="progress" style="--value: {{ app['match_score'] or 0 }}">
+              <span>{{ app['match_score'] or 0 }}%</span>
+            </div>
+          </div>
+        </div>
+        <div class="table-row feedback">
+          <div class="feedback-cell">
+            {% if app['feedback'] %}
+            <div class="feedback-content">
+              <div class="feedback-header">
+                <span class="feedback-label">AI Match Intelligence & Feedback</span>
+              </div>
+              <div class="feedback-body">
+                {{ app['feedback']|safe }}
+              </div>
+            </div>
+            {% else %}
+            <span class="feedback-pending">Awaiting analysis from recruiter</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">No applications yet. Start applying today.</div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

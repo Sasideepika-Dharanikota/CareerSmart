@@ -1,0 +1,32 @@
+# Environment variables (sensitive secrets)
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files
+*.db
+
+# Uploaded files
+uploads/
+
+# Logs and temp files
+*.log
+*.txt.bak
+pip_error.log
+pip_out_utf8.txt
+crash_log.txt
+db_output.txt
+cookies.txt
+student_cookies.txt
+fix_pulse.txt
+
+# IDE
+.vscode/
+.idea/
